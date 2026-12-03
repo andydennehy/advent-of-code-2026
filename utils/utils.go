@@ -3,6 +3,7 @@ package utils
 import (
 	"bufio"
 	"os"
+	"sort"
 )
 
 // Check panics if the error is not nil
@@ -18,4 +19,18 @@ func ParseInput(filename string) (*bufio.Scanner, *os.File) {
 	Check(err)
 	scanner := bufio.NewScanner(file)
 	return scanner, file
+}
+
+func SortKeysByValue(m map[string]int, desc bool) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if desc {
+			return m[keys[i]] > m[keys[j]]
+		}
+		return m[keys[i]] < m[keys[j]]
+	})
+	return keys
 }
