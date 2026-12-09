@@ -34,3 +34,10 @@ func SortKeysByValue(m map[string]int, desc bool) []string {
 	})
 	return keys
 }
+
+func Abs(x int) int {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
