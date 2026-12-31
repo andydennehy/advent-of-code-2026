@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"os"
 	"sort"
+	"strconv"
 )
 
 // Check panics if the error is not nil
@@ -54,4 +55,10 @@ func Max(x, y int) int {
 		return x
 	}
 	return y
+}
+
+func Atoi(s string) int {
+	n, err := strconv.Atoi(s)
+	Check(err)
+	return n
 }
